@@ -18,22 +18,22 @@ const classes = [
     magic:'El Éter permite levantar barreras, preservar la vida sin sanar heridas y establecer conexiones espirituales con otros seres. Los Nigromantes pervierten estas facultades mediante la dominación, la posesión y la reanimación de cadáveres. El abuso del Éter provoca frío y entumecimiento.',
     tie:'Mantener mi palabra y actuar de acuerdo con mis principios.' },
   { id:'R', name:'Arcanista', energy:'Energía Arcana', trait:'Ambición', color:'#91b8ff',
-    facets:[['Luz','Esperanza, ingenio, astucia, previsión y confianza en el futuro.'],['Abismo','Obsesión, inconformismo, sobreanálisis y necesidad de controlar las circunstancias.']],
+    facets:[['Luz','Esperanza, ingenio, astucia, previsión y confianza en el futuro.'],['Oscuridad','Inconformismo, sobreanálisis, preocupación por el futuro y necesidad de controlar las circunstancias.']],
     personality:'Los Arcanistas se caracterizan por su ambición, ingenio y capacidad de anticipación. Les gusta imaginar posibilidades y planificar el futuro. Esa misma inquietud puede hacer que les cueste aceptar los imprevistos o dejar de pensar en lo que pudo haber sido.',
-    magic:'La Energía Arcana permite la telequinesis, la levitación, la teleportación y la manipulación del espacio-tiempo. El Abismo consume energía ajena para alcanzar un poder extraordinario y alterar la realidad. El uso excesivo de la Energía Arcana puede privar temporalmente al Mago de sus sentidos.',
+    magic:'La Energía Arcana permite la telequinesis, la levitación, la teleportación y la manipulación del espacio-tiempo. La Oscuridad permite consumir energía ajena para alcanzar un poder extraordinario y alterar la realidad. El uso excesivo de la Energía Arcana puede privar temporalmente al Mago de sus sentidos.',
     tie:'Imaginar lo que podría conseguir y encontrar una manera de hacerlo realidad.' },
   { id:'B', name:'Bárbaro', energy:'Aura', trait:'Esfuerzo', color:'#e3ae72',
-    facets:[['Fortalezas','Disciplina, perseverancia, resiliencia, dedicación y afán de superación.'],['Defectos','Exigencia excesiva, severidad, competitividad y dificultad para descansar.']],
+    facets:[['Disciplina','Disciplina, perseverancia, resiliencia, dedicación y afán de superación.'],['Severidad','Exigencia excesiva, severidad, competitividad y dificultad para descansar.']],
     personality:'Los Bárbaros valoran el mérito, la disciplina y el esfuerzo personal. Son perseverantes y suelen afrontar los obstáculos con determinación. A veces pueden exigirse demasiado, juzgar el esfuerzo ajeno o sentirse culpables al descansar.',
     magic:'Los Bárbaros utilizan el Aura para superar las capacidades físicas naturales, fortaleciendo su cuerpo, sus gritos y su presencia. Su poder nace del entrenamiento y puede emplearse para proteger a otros o para conquistar. El Aura se agota rápidamente con el esfuerzo.',
     tie:'Superarme mediante la constancia, incluso cuando el camino es difícil.' },
   { id:'N', name:'Encantador', energy:'Aura', trait:'Iniciativa', color:'#f1d392',
-    facets:[['Fortalezas','Proactividad, creatividad, eficiencia, iniciativa y colaboración práctica.'],['Defectos','Materialismo, superficialidad, vanidad, oportunismo y apego a la comodidad o al estatus.']],
+    facets:[['Ingenio','Proactividad, creatividad, eficiencia, iniciativa y colaboración práctica.'],['Codicia','Materialismo, superficialidad, vanidad, oportunismo y apego a la comodidad o al estatus.']],
     personality:'Los Encantadores suelen ser proactivos, ingeniosos y eficientes. Les gusta aprovechar herramientas, organizar proyectos y convertir ideas en resultados. Pueden dar demasiado peso a las apariencias, al éxito material o a la utilidad de las cosas y las relaciones.',
     magic:'Los Encantadores emplean el Aura para potenciar su ingenio y conferir facultades mágicas a objetos, armas, armaduras y máquinas. Sus dispositivos dependen de su Aura, y la obsesión tecnológica puede hacerles perder de vista lo humano.',
     tie:'Tomar la iniciativa y encontrar una manera más eficiente de obtener resultados.' },
   { id:'M', name:'Místico', energy:'Eco', trait:'Sociabilidad', color:'#c8abf7',
-    facets:[['Fortalezas','Entusiasmo, apertura mental, tolerancia, receptividad y sociabilidad.'],['Defectos','Ingenuidad, inseguridad, envidia, complacencia y necesidad de aprobación.']],
+    facets:[['Apertura','Entusiasmo, apertura mental, tolerancia, receptividad y sociabilidad.'],['Dependencia','Ingenuidad, inseguridad, envidia, complacencia y necesidad de aprobación.']],
     personality:'Los Místicos disfrutan conociendo a otras personas y descubriendo nuevas perspectivas. Suelen ser abiertos, entusiastas y receptivos. Su necesidad de pertenecer puede llevarlos a compararse demasiado, dejarse influir o buscar la aprobación de los demás.',
     magic:'El Eco permite reproducir las facultades de otros Magos mediante los vínculos que establecen con ellos. Imitar un poder no equivale a dominarlo: el Místico debe aprender a utilizarlo. Una expresión corrompida del Eco permite apropiarse de poderes e identidades ajenas.',
     tie:'Conocer a otras personas, aprender de ellas y sentir que formo parte de algo.' }
@@ -175,10 +175,40 @@ function finish() {
   }
   $('tie-submit').disabled=true; showScreen('tie-container');
 }
+// Interpretaciones recreativas de las facetas; no son diagnósticos ni juicios morales.
+const facetProfiles = {
+  'A+':'Tus respuestas reflejan una inclinación a comprender cómo se sienten los demás, expresar afecto y ofrecer apoyo. Tiendes a valorar el bienestar de las personas que te importan y a tener en cuenta sus sentimientos al tomar decisiones.',
+  'A-':'Tus respuestas reflejan una sensibilidad especial a lo que sucede en tus relaciones. Es posible que te tomes algunas cosas personalmente, que te cueste olvidar una ofensa o que te afecte mucho la falta de reciprocidad. Esa sensibilidad también puede hacer que te preocupes demasiado por quienes quieres.',
+  'C+':'Tus respuestas reflejan una actitud práctica y flexible. Prefieres encontrar soluciones a quedarte lamentando los problemas, disfrutas aprendiendo cómo funcionan las cosas y sabes improvisar cuando las circunstancias cambian.',
+  'C-':'Tus respuestas apuntan a una preferencia por resolver las cosas a tu manera. Puedes frustrarte cuando otros complican lo que consideras sencillo, cuando debes depender de ellos o cuando las cosas avanzan demasiado despacio. A veces tu franqueza puede parecer poca diplomacia.',
+  'E+':'Tus respuestas reflejan que das importancia a la honestidad, la lealtad y la palabra dada. Procuras cumplir tus compromisos y actuar conforme a tus principios, incluso cuando hacerlo resulta incómodo.',
+  'E-':'Tus respuestas apuntan a convicciones firmes y a una fuerte necesidad de coherencia. Puede costarte ceder cuando crees tener razón, aceptar opiniones contrarias o tolerar que otros no respeten lo que consideras correcto.',
+  'R+':'Tus respuestas reflejan una inclinación a imaginar posibilidades, anticiparte a los acontecimientos y buscar maneras de alcanzar tus objetivos. El ingenio, la esperanza y la confianza en que las cosas pueden mejorar forman parte de esta afinidad.',
+  'R-':'Tus respuestas reflejan una tendencia al sobreanálisis, a darle vueltas a lo que pudo haber sido y a preocuparte por lo que podría salir mal. Puede que te cueste aceptar la incertidumbre o renunciar al control de circunstancias que no dependen de ti, algo que a veces genera inquietud o ansiedad. Esta faceta representa el lado inconformista y controlador de los Arcanistas, no la maldad ni un diagnóstico de ansiedad.',
+  'B+':'Tus respuestas reflejan que valoras el mérito, la constancia y la superación personal. Prefieres ganarte tus logros mediante el esfuerzo y seguir adelante incluso cuando el camino resulta difícil.',
+  'B-':'Tus respuestas apuntan a una gran exigencia hacia ti y hacia los demás. Puede costarte descansar sin sentir culpa, aceptar atajos o reconocer que no todo logro exige sacrificio. A veces corres el riesgo de medir el mérito únicamente por el esfuerzo.',
+  'N+':'Tus respuestas reflejan iniciativa, creatividad y una inclinación a encontrar maneras más eficientes de hacer las cosas. Te gusta convertir ideas en resultados, aprovechar los recursos disponibles y facilitar el trabajo de los demás con soluciones prácticas.',
+  'N-':'Tus respuestas apuntan a una especial atención al éxito, las comodidades, las apariencias o el reconocimiento. Puedes dar más importancia de la deseada al estatus, a las posesiones o a la utilidad de las cosas y las relaciones. La afinidad no significa que seas una persona codiciosa.',
+  'M+':'Tus respuestas reflejan curiosidad por otras personas y sus formas de ver el mundo. Tiendes a ser receptivo a nuevas ideas, disfrutar de la compañía y encontrar valor en aprender de aquellos con quienes estableces vínculos.',
+  'M-':'Tus respuestas apuntan a una necesidad de sentirte aceptado y de formar parte de la vida de otras personas. Puede costarte evitar comparaciones, defender tu criterio frente a quienes admiras o dejar de buscar su aprobación. Esta faceta también recoge la inseguridad y la envidia que pueden surgir de esos vínculos.'
+};
+
+function renderFacetSummary(winner, rank) {
+  const values = [winner.positive, winner.negative];
+  const max = Math.max(...values);
+  const indexes = [0,1].filter(i => values[i] === max);
+  const entries = indexes.map(i => `<div class="profile-entry"><h3>${winner.facets[i][0]} <span>${values[i]} pts.</span></h3><p>${facetProfiles[winner.id+(i===0?'+':'-')]}</p></div>`).join('');
+  const all = rank.flatMap(c => c.facets.map((f,i)=>({name:f[0], mage:c.name, id:c.id, points:i?c.negative:c.positive})));
+  const globalMax = Math.max(...all.map(f=>f.points));
+  const globalLeaders = all.filter(f=>f.points===globalMax);
+  const extra = globalMax > max ? `<p class="overall-facet small muted">En el conjunto del test, ${globalLeaders.length===1?'la faceta con más puntos es':'las facetas con más puntos son'} ${globalLeaders.map(f=>`<strong>${f.name} (${f.mage})</strong>`).join(' y ')} · ${globalMax} pts. Tu clase principal se determina por la suma de sus dos facetas.</p>` : '';
+  return `<section class="profile-summary" style="--class-color:${winner.color}" aria-labelledby="facet-title"><p class="eyebrow">Tu perfil de afinidad</p><h2 id="facet-title">${indexes.length===2?'Tus facetas están equilibradas':'Tu faceta predominante: '+winner.facets[indexes[0]][0]}</h2><p class="small muted">${indexes.length===2?'Ambas facetas de tu clase obtuvieron la misma puntuación.':'Es la faceta con más puntos dentro de tu clase principal.'}</p>${entries}${extra}<p class="small muted profile-note">Interpretación recreativa de tus respuestas, no una evaluación psicológica ni un juicio moral.</p></section>`;
+}
+
 function renderResult(scores,winnerId) {
   const rank=rankClasses(scores).sort((a,b)=>b.total-a.total || Number(b.id===winnerId)-Number(a.id===winnerId));
   const winner=rank.find(c=>c.id===winnerId);
-  $('result').innerHTML=`<div class="result-head" style="--class-color:${winner.color}"><p class="eyebrow">Tu afinidad principal · ${winner.energy}</p><h1>${playerName?escapeHTML(playerName)+', e':'E'}res ${winner.name}</h1><p class="muted">Rasgo fundamental: ${winner.trait} · ${winner.total} puntos</p></div><div class="result-info"><h2>Tu personalidad</h2><p>${winner.personality}</p><h2>Tu magia</h2><p>${winner.magic}</p></div>${tied.length>1?'<p class="tie-note">Hubo un empate en la primera posición. Tu respuesta adicional decidió la afinidad principal, sin modificar los puntos.</p>':''}`;
+  $('result').innerHTML=`<div class="result-head" style="--class-color:${winner.color}"><p class="eyebrow">Tu afinidad principal · ${winner.energy}</p><h1>${playerName?escapeHTML(playerName)+', e':'E'}res ${winner.name}</h1><p class="muted">Rasgo fundamental: ${winner.trait} · ${winner.total} puntos</p></div><div class="result-info"><h2>Tu personalidad</h2><p>${winner.personality}</p>${renderFacetSummary(winner,rank)}<h2>Tu magia</h2><p>${winner.magic}</p></div>${tied.length>1?'<p class="tie-note">Hubo un empate en la primera posición. Tu respuesta adicional decidió la afinidad principal, sin modificar los puntos.</p>':''}`;
   $('scoreContainer').innerHTML=rank.map(c=>`<article class="score-card" style="--class-color:${c.color}"><div class="score-head"><h3>${c.name} <span class="small muted">· ${c.trait}</span></h3><strong>${c.total} pts.</strong></div><div class="bar" role="img" aria-label="${c.total} de ${maxClass} puntos posibles"><span style="width:${100*c.positive/maxClass}%"></span><span class="negative" style="width:${100*c.negative/maxClass}%"></span></div>${c.facets.map((f,i)=>`<div class="facet"><b>${f[0]}</b><span>${i?c.negative:c.positive} pts.</span><p>${f[1]}</p></div>`).join('')}</article>`).join('');
   showScreen('result-container');
 }

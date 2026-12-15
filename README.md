@@ -1,9 +1,10 @@
-# Tierras Quebradas — Test de afinidad, versión 2
+# Tierras Quebradas — Test de afinidad, versión 2.1
 
 Versión estática para abrir `index.html` en el navegador o publicar con GitHub Pages. No necesita dependencias, servidor, registro ni conexión a Internet.
 
 ## Cambios
-- Siete clases y catorce facetas: Virtud/Pecado, Orden/Caos, Vida/Muerte, Luz/Abismo y Fortalezas/Defectos (Bárbaro, Encantador y Místico).
+- Versión 2.1: interpretación personalizada de la faceta predominante de la clase ganadora, con tratamiento de empates y aviso si la faceta más alta global pertenece a otra clase. Se mantienen las preguntas y la puntuación de la versión 2.
+- Siete clases y catorce facetas: Virtud/Pecado, Orden/Caos, Vida/Muerte, Luz/Oscuridad, Disciplina/Severidad (Bárbaro), Ingenio/Codicia (Encantador) y Apertura/Dependencia (Místico).
 - 28 preguntas situacionales, inspiradas en los temas del original y reescritas para el canon actual. Una respuesta por pregunta; preguntas y opciones se barajan al iniciar.
 - 7 puntos a la faceta principal de cada respuesta. Cada faceta aparece 8 veces; máximo 56 por faceta y 112 por clase. La suma de ambas determina la afinidad. La suma de todos los puntos al finalizar es siempre 196. No se asigna una alineación moral.
 - En empate, una pregunta adicional elige la clase principal sin alterar las puntuaciones. El Místico compite en las mismas condiciones que los otros seis tipos.
