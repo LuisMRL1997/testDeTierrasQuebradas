@@ -1,48 +1,53 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test de Personalidad: ¿Qué clase de mago eres?</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101626">
+  <title>Tierras Quebradas · ¿Qué clase de Mago eres?</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
 </head>
 <body>
-    <div class="container" id="welcome-container">
-        <h1>Bienvenido al Test de Personalidad: ¿Qué clase de mago eres?</h1>
-        <form id="welcome-form">
-            <label for="name">Por favor, ingresa tu nombre:</label>
-            <input type="text" id="name" name="name" required aria-required="true">
-            <button type="submit">Continuar</button>
-        </form>
-    </div>
-    
-    <div class="container" id="quiz-container" style="display: none;">
-        <h1 id="quiz-title">Test de Personalidad: ¿Qué clase de mago eres?</h1>
-        <form id="quiz-form">
-            <!-- Las preguntas serán generadas aquí mediante JavaScript -->
-        </form>
-        <button id="submit-btn" disabled>Enviar</button>
-    </div>
-
-    <div class="container" id="result-container" style="display: none;">
-        <h1 id="result-title">Resultados</h1>
-        <div id="result"></div>
-        
-        <!-- Contenedor de puntajes -->
-        <div id="scoreContainer">
-            <div class="score virtue">Virtud: <span id="score-virtue">0</span></div>
-            <div class="score sin">Pecado: <span id="score-sin">0</span></div>
-            <div class="score creation">Creación: <span id="score-creation">0</span></div>
-            <div class="score destruction">Destrucción: <span id="score-destruction">0</span></div>
-            <div class="score liberation">Liberación: <span id="score-liberation">0</span></div>
-            <div class="score domination">Dominación: <span id="score-domination">0</span></div>
-            <div class="score firmament">Firmamento: <span id="score-firmament">0</span></div>
-            <div class="score abyss">Abismo: <span id="score-abyss">0</span></div>
-        </div>
-
-        <button id="restart-btn">Volver a empezar</button>
-    </div>   
-
-    <script src="script.js"></script>
+  <main class="container">
+    <header class="brand"><span class="brand-star" aria-hidden="true">✦</span> TIERRAS QUEBRADAS <span class="edition">TEST DE AFINIDAD</span></header>
+    <section id="welcome-container" class="screen welcome">
+      <div class="sigil" aria-hidden="true">✧</div>
+      <p class="eyebrow">Siete caminos, una afinidad</p>
+      <h1>¿Qué clase de Mago eres?</h1>
+      <p>Descubre con qué tipo de Mago compartes más rasgos de personalidad, tanto en tus fortalezas como en tus defectos.</p>
+      <div id="class-preview" class="class-preview"></div>
+      <form id="welcome-form">
+        <label for="name">¿Cómo te llamas? <span class="muted">(opcional)</span></label>
+        <input type="text" id="name" maxlength="60" autocomplete="given-name" placeholder="Tu nombre">
+        <button type="submit" class="primary">Comenzar el test</button>
+      </form>
+      <p class="small muted">28 preguntas · Elige lo que más se parezca a ti, no lo que creas que deberías hacer. Test recreativo basado en el mundo de la novela.</p>
+    </section>
+    <section id="quiz-container" class="screen" hidden>
+      <div class="quiz-top"><h1 id="quiz-title">Tu afinidad mágica</h1><span id="progress-text" aria-live="polite"></span></div>
+      <progress id="progress" value="0" max="28" aria-label="Preguntas respondidas"></progress>
+      <form id="quiz-form">
+        <fieldset id="question" class="question"></fieldset>
+        <div class="actions"><button type="button" id="back-btn" class="secondary">Anterior</button><button type="submit" id="submit-btn" class="primary" disabled>Siguiente</button></div>
+      </form>
+      <p id="question-index" class="small muted center"></p>
+    </section>
+    <section id="tie-container" class="screen" hidden>
+      <p class="eyebrow">Una última pregunta</p>
+      <h1>Dos o más caminos coinciden</h1>
+      <p>Hay un empate en tu afinidad principal. Elige la frase que más te representa.</p>
+      <form id="tie-form"><fieldset id="tie-options" class="question"></fieldset><div class="actions"><button type="button" id="tie-back" class="secondary">Anterior</button><button type="submit" class="primary" id="tie-submit" disabled>Ver resultado</button></div></form>
+    </section>
+    <section id="result-container" class="screen" hidden>
+      <div id="result"></div>
+      <h2>Tus afinidades</h2>
+      <p class="small muted">La suma de las dos facetas determina tu clase. Los puntos no son porcentajes ni un juicio moral.</p>
+      <div id="scoreContainer"></div>
+      <details class="method"><summary>¿Cómo se calcula el resultado?</summary><p>Cada respuesta aporta 7 puntos a una faceta. Cada una de las 14 facetas aparece en ocho preguntas, así que tiene un máximo posible de 56 puntos. Cada clase suma sus dos facetas (máximo 112). Si hay empate, una pregunta adicional permite elegir la afinidad principal sin alterar las puntuaciones originales.</p><p>Los rasgos asociados a las vertientes oscuras no implican maldad ni determinan cómo usarías la magia.</p></details>
+      <button id="restart-btn" class="primary">Volver a empezar</button>
+    </section>
+    <footer>Un test del universo de Tierras Quebradas · Sin registro ni envío de respuestas.</footer>
+  </main>
 </body>
 </html>
