@@ -2,19 +2,19 @@
 
 // Las claves de las facetas se usan tanto en las preguntas como en los resultados.
 const classes = [
-  { id:'A', name:'Arúspice', energy:'Radiancia', trait:'Empatía', color:'#e9c65e',
+  { id:'A', name:'Teurgo', energy:'Radiancia', trait:'Empatía', color:'#e9c65e',
     facets:[['Virtud','Compasión, sensibilidad, generosidad, comprensión y afecto.'],['Pecado','Susceptibilidad, resentimiento, rencor y tendencia a tomarse las cosas personalmente.']],
-    personality:'Los Arúspices se caracterizan por su sensibilidad hacia los sentimientos de los demás. Suelen ser afectuosos, comprensivos y atentos, aunque también pueden ser susceptibles, sobreprotectores o guardar rencor cuando se sienten heridos.',
+    personality:'Los Teurgos se caracterizan por su sensibilidad hacia los sentimientos de los demás. Suelen ser afectuosos, comprensivos y atentos, aunque también pueden ser susceptibles, sobreprotectores o guardar rencor cuando se sienten heridos.',
     magic:'La Radiancia permite sanar heridas, aliviar el dolor, estimular la flora y potenciar otras magias. Su vertiente del Pecado convierte el sufrimiento, la sangre y la carne en instrumentos de poder. El abuso de la Radiancia puede quemar al propio Mago.',
     tie:'Que las personas que me importan se sientan acompañadas y comprendidas.' },
-  { id:'C', name:'Conjurador', energy:'Barión', trait:'Adaptabilidad', color:'#f1a06c',
+  { id:'C', name:'Zahorí', energy:'Barión', trait:'Adaptabilidad', color:'#f1a06c',
     facets:[['Orden','Curiosidad, pragmatismo, flexibilidad, autosuficiencia y capacidad resolutiva.'],['Caos','Irritabilidad, impaciencia, individualismo, orgullo y poca diplomacia.']],
-    personality:'Los Conjuradores son curiosos, prácticos e improvisadores. Les gusta entender cómo funcionan las cosas y encontrar soluciones por su cuenta. Su independencia puede volverlos impacientes, poco diplomáticos o difíciles a la hora de trabajar en equipo.',
+    personality:'Los Zahoríes son curiosos, prácticos e improvisadores. Les gusta entender cómo funcionan las cosas y encontrar soluciones por su cuenta. Su independencia puede volverlos impacientes, poco diplomáticos o difíciles a la hora de trabajar en equipo.',
     magic:'El Barión permite conjurar manifestaciones elementales y familiares, y desarrollar disciplinas como la Normalidad, capaz de neutralizar magia. El Caos introduce elementos antinaturales, deformaciones y destrucción. El abuso del Barión puede causar fatiga, dolores de cabeza y mareos.',
     tie:'Encontrar una solución práctica, aunque tenga que improvisar sobre la marcha.' },
-  { id:'E', name:'Evocador', energy:'Éter', trait:'Integridad', color:'#77d9b0',
+  { id:'E', name:'Hechicero', energy:'Éter', trait:'Integridad', color:'#77d9b0',
     facets:[['Vida','Honestidad, lealtad, responsabilidad, compromiso y firmeza de principios.'],['Muerte','Terquedad, dogmatismo, inflexibilidad y tendencia a imponer las propias convicciones.']],
-    personality:'Los Evocadores valoran la palabra dada, la lealtad y la coherencia con sus principios. Son personas en las que suele poder confiarse, aunque su firmeza puede transformarse en terquedad o en una necesidad de imponer su manera de ver las cosas.',
+    personality:'Los Hechiceroes valoran la palabra dada, la lealtad y la coherencia con sus principios. Son personas en las que suele poder confiarse, aunque su firmeza puede transformarse en terquedad o en una necesidad de imponer su manera de ver las cosas.',
     magic:'El Éter permite levantar barreras, preservar la vida sin sanar heridas y establecer conexiones espirituales con otros seres. Los Nigromantes pervierten estas facultades mediante la dominación, la posesión y la reanimación de cadáveres. El abuso del Éter provoca frío y entumecimiento.',
     tie:'Mantener mi palabra y actuar de acuerdo con mis principios.' },
   { id:'R', name:'Arcanista', energy:'Energía Arcana', trait:'Ambición', color:'#91b8ff',
@@ -39,8 +39,8 @@ const classes = [
     tie:'Conocer a otras personas, aprender de ellas y sentir que formo parte de algo.' }
 ];
 
-// Cada respuesta concede 7 puntos a una faceta. A=Arúspice, C=Conjurador,
-// E=Evocador, R=Arcanista, B=Bárbaro, N=Encantador, M=Místico.
+// Cada respuesta concede 7 puntos a una faceta. A=Teurgo, C=Zahorí,
+// E=Hechicero, R=Arcanista, B=Bárbaro, N=Encantador, M=Místico.
 // + = fortalezas; - = defectos. Cada clave aparece exactamente ocho veces.
 // Los identificadores no se muestran mientras se responde el test.
 const questions = [
